@@ -1,163 +1,76 @@
-# MicroLearn AdBlocker
+# MicroLearn
 
-MicroLearn is a Chrome extension that replaces online advertisements with small learning cards instead of simply hiding ads.
+**An AI-powered Chrome extension that replaces on-page ads with short, AI-generated micro-learning content.**
 
-Rather than blocking ads entirely, MicroLearn transforms unused space into meaningful micro-learning moments.
+MicroLearn repurposes the attention people already spend on advertising. Instead of competing for new attention with yet another study app, the extension detects ad containers on live webpages and replaces them with glanceable, AI-generated learning prompts — so routine browsing becomes an opportunity to learn.
 
----
-
-## ✨ Features
-
-- 🚫 Replaces ads on webpages with learning placeholders  
-- 🎓 Displays educational micro-content instead of empty gaps  
-- 🔁 Automatically detects dynamically loaded ads  
-- 🔘 Simple enable / disable toggle  
-- 💾 Remembers user settings across sessions  
-- 🎨 Cleans popup interface  
-- 🔤 Uses Google Sans typography throughout the extension  
+Built as a senior capstone project (T INFO 482, University of Washington Tacoma) by a five-person team.
 
 ---
 
-## 🧠 How It Works
+## What it does
 
-1. **Content scripts** run on every webpage.
-2. The script scans the page for common ad containers.
-3. When an ad is found, it is fully replaced with a MicroLearn placeholder card.
-4. A `MutationObserver` watches for ads that load dynamically.
-5. The popup toggle controls whether replacement is enabled.
-6. User preferences are stored using Chrome sync storage.
-
----
-
-## 📁 Project File Structure
-microlearn-extension/
-│── README.md
-| → Project documentation
-|
-├── manifest.json
-│ → Chrome extension configuration and permissions
-│
-├── content.js
-│ → Injected into webpages and replaces ads with learning cards
-│
-├── content.css
-│ → Styles for MicroLearn placeholder cards
-│
-├── popup.html
-│ → Extension popup layout
-│
-├── popup.css
-│ → Popup styling and UI design
-│
-├── popup.js
-│ → Popup logic and toggle state handling
-│
-├── images/
-│ └── logo1.png
-│ → Extension icons and branding
-│
-├── fonts/
-│ ├── static/
-│ │ → Google Sans variable font files
-│ │
-  ├── GoogleSans-VariableFont_GRAD,opsz,wght.ttf
-│ │ → Google Sans variable font
-│ │
-│ └── GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf
-└── → Google Sans italic font
+- **Detects and replaces ads** on live webpages with learning cards that match the original container's dimensions, so page layouts aren't disrupted.
+- **Generates content with AI** via the Anthropic Claude API, producing short, flashcard-style prompts on the user's chosen topics.
+- **Two content modes:**
+  - *Educational* — technical facts, definitions, and comparisons (rotates to avoid repetition).
+  - *Behavioral / wellness* — evidence-based reframes, breathing techniques, and self-compassion prompts (repeats for reinforcement).
+- **Personalization** — users pick a content mode, learning path, and subjects, and configure their own API key.
+- **Learning activity dashboard** — daily, weekly, and monthly breakdowns of lessons viewed by topic.
+- **Privacy-first** — runs entirely client-side with no backend; the only outbound request is the content-generation call to the Claude API.
 
 ---
 
-## 🧩 Technologies Used
+## How it works
 
-- JavaScript (ES6)
-- Chrome Extensions Manifest V3
-- HTML5
-- CSS3
-- Google Sans Variable Font
-- Chrome Storage API
-- MutationObserver API
+MicroLearn is a Manifest V3 Chrome extension with three main pieces:
+
+- **Content script** — scans the DOM for ad containers using CSS-selector and keyword matching, filters out sub-threshold elements (tracking pixels, etc.), and injects learning cards sized to the original ad. Uses a `MutationObserver` plus polling to handle lazy-loaded and dynamically-inserted ads.
+- **Background service worker** — handles all AI content generation: constructs prompts, calls the Claude API, and manages a pooling system.
+- **Preferences page** — onboarding, mode/path/subject selection, theming, API key management, and the activity dashboard. Preferences persist via the Chrome Storage API.
+
+### AI content pipeline
+
+- Lessons are generated in **pools of 30**, in **parallel batches of 5**, using the `claude-haiku-4-5` model.
+- Each request includes the **10 most recent lessons** as a deduplication signal, since the API is stateless — this keeps content from converging on repeats.
+- The pool **auto-regenerates** when depleted or when the user changes topics.
+- Prompts are tightly constrained (short, glanceable, "signage not reading material") to mirror the way ads communicate.
 
 ---
 
-## 🚀 Installation (Developer Mode)
+## Tech stack
+
+- **JavaScript (ES6), HTML5, CSS3**
+- **Chrome Extension APIs** — Manifest V3, content scripts, service worker, Chrome Storage API, `MutationObserver`
+- **Anthropic Claude API** (`claude-haiku-4-5`) for content generation
+- Ad-detection patterns informed by EasyList / uBlock Origin filter lists
+
+---
+
+## Validation
+
+Manually tested across 10 major sites (CNN, BBC, Amazon, Expedia, YouTube, Reddit, Facebook, LinkedIn, Quora, Google) for detection accuracy, layout stability, content-load performance, and coexistence with existing ad blockers.
+
+---
+
+## Setup
 
 1. Clone or download this repository.
-2. Open **Google Chrome**.
-3. Navigate to:
-4. Enable **Developer mode** (top right).
-5. Click **Load unpacked**.
-6. Select the `microlearn-extension` folder.
+2. Go to `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**.
+3. Select the project folder.
+4. Open the extension's preferences page, enter an Anthropic API key, and choose your content mode and subjects.
 
-The extension will now appear in your Chrome toolbar.
+> Note: MicroLearn requires the user to supply their own Anthropic API key. Content is generated on demand and stored locally.
 
 ---
 
-## 🔘 Popup Controls
+## Team
 
-- **Status: On**  
-  MicroLearn replaces ads with learning cards.
+Capstone project by Harman Banwait, Dave Jenks, Diyahnara Lockhart, Omar Schwartz, and Amanda Wartick.
+Advisor: Professor Ankur Suri, University of Washington Tacoma.
 
-- **Status: Off**  
-  Pages reload and original ads return.
+## Status & future work
 
----
-
-## 🔐 Permissions Explained
-
-| Permission | Reason |
-|------------|--------|
-|  `storage` | Saves enabled / disabled state |
-
-No tracking, analytics, or personal data is collected.
-
----
-
-## 🛠️ Planned Enhancements
-
-- 📚 Rotating micro-learning lessons
-- 🔢 Ad replacement counters
-- 🌐 Per-site whitelist?
-- 🌙 Dark mode?
-- ⚡ Learning intensity modes?
-- 📊 Usage statistics?
-
----
-
-## 📄 License
-
-This project is for educational and personal use.
-
----
-
-## 🔤 Fonts & Licensing
-
-This project includes the **Google Sans** typeface.
-
-Google Sans is a proprietary font developed by Google and is not distributed through Google Fonts.  
-The font files included in this project are used solely for **interface design and demonstration purposes**.
-
-### Included font files
-
-- `GoogleSans-VariableFont_GRAD,opsz,wght.ttf`
-- `GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf`
-
-### License notice
-
-The Google Sans font files are provided under the license included with the original font distribution.
-
-All rights to Google Sans are reserved by **Google LLC**.
-
-This project does **not claim ownership** of the Google Sans typeface.
-
-If you intend to redistribute this project publicly or commercially, you are responsible for ensuring compliance with Google’s font licensing terms.
-
----
-
-## ❤️ Philosophy
-
-> “Don’t waste attention — transform it.”
-
-MicroLearn turns advertising space into opportunities to learn something small every day.
+Working prototype demonstrated at the capstone colloquium. Known limitations and next steps include a pre-built offline content library (to remove the per-user API-key requirement), more robust ad detection, additional browser support, and a formal user study measuring retention.
 
 
