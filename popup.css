@@ -1,0 +1,140 @@
+@font-face {
+  font-family: "Google Sans";
+  src: url("fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Google Sans";
+  src: url("fonts/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 340px;
+  background: #f0f0f0;
+  font-family: "Google Sans", system-ui, sans-serif;
+  font-weight: 400;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.logo-wrap {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.header-text { flex: 1; }
+
+.header-text h1 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.2;
+}
+
+.header-text p {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* ---------- Toggle ---------- */
+
+.switch {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #d1d5db;
+  border-radius: 20px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 24px;
+  width: 24px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.25s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider { background: #7ed857; }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.status-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-label { font-size: 15px; color: #333; }
+.status-value { font-size: 15px; color: #333; font-weight: 500; }
+
+/* ---------- Customize button ---------- */
+
+.customize-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #1a1a1a;
+  background: #7ed857;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.2px;
+}
+
+.customize-btn:hover { background: #6bc946; }
+.customize-btn:active { transform: scale(0.98); }

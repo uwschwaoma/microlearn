@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "MicroLearn AdBlocker",
+  "description": "Replaces ads with learning content",
+  "version": "1.0.0",
+
+  "permissions": ["storage", "tabs"],
+
+  "host_permissions": ["https://api.anthropic.com/*"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/logo 5.1.png",
+      "48": "images/logo 5.1.png",
+      "128": "images/logo 5.1.png"
+    }
+  },
+
+  "icons": {
+    "16": "images/logo 5.1.png",
+    "48": "images/logo 5.1.png",
+    "128": "images/logo 5.1.png"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "images/*",
+        "fonts/*",
+        "preferences.html",
+        "preferences.css",
+        "preferences.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
